@@ -1,0 +1,21 @@
+.container {
+  height: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.textLogo1 {
+  color: #c39953;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
