@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import styles from './page.module.css';
 import Image from 'next/image';
 import { ITEMS } from '@/constants/data';
-import Button from '@/components/button/button';
+import Button from '@/components/Button/Button';
 
 type CategoryKey = keyof typeof ITEMS;
 

@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import styles from './navbar.module.css';
+import styles from './Navbar.module.css';
 import { LINKS } from '@/constants/navigation';
+import DarkModeToggle from '../DarkModeToggle/DarkModeToggle';
 
 const Navbar = () => {
   return (
@@ -12,6 +13,7 @@ const Navbar = () => {
         <span className={styles.textLogo2}>Q</span>
       </Link>
       <div className={styles.links}>
+        <DarkModeToggle />
         {LINKS.map((link) => (
           <Link key={link.id} href={link.url} className={styles.link}>
             {link.title}
