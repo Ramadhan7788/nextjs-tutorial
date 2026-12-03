@@ -4,17 +4,19 @@ import styles from './page.module.css';
 import Image from 'next/image';
 
 interface Post {
-  userId: number;
-  id: number;
+  _id: string;
   title: string;
-  body: string;
+  description: string;
+  image: string;
+  content: string;
+  username: string;
 }
 
 const getData = async (): Promise<Post[]> => {
-  const data = await fetch('https://jsonplaceholder.typicode.com/posts');
+  const data = await fetch('http://localhost:3000/api/posts');
 
   if (!data.ok) {
-    throw new Error('Failed to fetch posts');
+    throw new Error(`Failed to fetch data: ${data.status} ${data.statusText}`);
   }
 
   return data.json();
@@ -28,12 +30,12 @@ const BlogPosts = async () => {
       {posts.map((post: Post) => (
         <Link
           className={styles.container}
-          href={`blog/${post.id}`}
-          key={post.id}
+          href={`blog/${post._id}`}
+          key={post._id}
         >
           <div className={styles.imgContainer}>
             <Image
-              src="https://images.pexels.com/photos/40352622/pexels-photo-40352622.jpeg"
+              src={post.image}
               alt="image"
               width={400}
               height={250}
@@ -43,7 +45,7 @@ const BlogPosts = async () => {
           </div>
           <div className={styles.content}>
             <h1 className={styles.title}>{post.title}</h1>
-            <p className={styles.desc}>{post.body}</p>
+            <p className={styles.desc}>{post.description}</p>
           </div>
         </Link>
       ))}
