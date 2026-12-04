@@ -12,6 +12,11 @@ interface Post {
   username: string;
 }
 
+export const metadata = {
+  title: 'Blog',
+  description: 'Explore our latest blog posts.',
+};
+
 const getData = async (): Promise<Post[]> => {
   const data = await fetch('http://localhost:3000/api/posts');
 

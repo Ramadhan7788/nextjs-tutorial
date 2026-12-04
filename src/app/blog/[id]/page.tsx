@@ -4,9 +4,37 @@ import { connection } from 'next/server';
 import { Suspense } from 'react';
 import styles from './page.module.css';
 import Image from 'next/image';
+import { Metadata } from 'next';
 
 interface BlogPostPageProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: BlogPostPageProps): Promise<Metadata> {
+  await connection();
+
+  const { id } = await params;
+  const post = await getPostById(id);
+
+  if (!post) {
+    return {
+      title: 'Post Not Found',
+      description: 'The requested blog post could not be found.',
+    };
+  }
+
+  return {
+    title: post.title,
+    description: post.description,
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      type: 'article',
+      images: post.image ? [{ url: post.image, alt: post.title }] : [],
+    },
+  };
 }
 
 export async function BlogPost({ params }: BlogPostPageProps) {

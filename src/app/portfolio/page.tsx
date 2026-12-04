@@ -9,6 +9,11 @@ interface Category {
   url: string;
 }
 
+export const metadata = {
+  title: 'Portfolio',
+  description: 'Explore our portfolio categories.',
+};
+
 /** Renders the Portfolio page with a list of categories. */
 const Portfolio = () => {
   return (

@@ -1,7 +1,11 @@
-import React from 'react';
 import Image from 'next/image';
 import Button from '@/components/Button/Button';
 import styles from './page.module.css';
+
+export const metadata = {
+  title: 'About Us',
+  description: 'Learn more about our company and what we do.',
+};
 
 const About = () => {
   return (

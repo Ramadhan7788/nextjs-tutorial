@@ -1,4 +1,8 @@
-import React from 'react';
+export const metadata = {
+  title: 'Dashboard',
+  description:
+    'Welcome to the dashboard. Here you can manage your content and settings.',
+};
 
 const Dashboard = () => {
   return (
