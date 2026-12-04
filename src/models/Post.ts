@@ -1,8 +1,17 @@
-import mongoose from 'mongoose';
+import mongoose, { Model } from 'mongoose';
 
 const { Schema } = mongoose;
 
-const postSchema = new Schema(
+export interface IPost {
+  _id: string;
+  title: string;
+  description: string;
+  image: string;
+  content: string;
+  username: string;
+}
+
+const postSchema = new Schema<IPost>(
   {
     title: {
       type: String,
@@ -28,4 +37,7 @@ const postSchema = new Schema(
   { timestamps: true },
 );
 
-export default mongoose.model('Post', postSchema);
+const Post: Model<IPost> =
+  mongoose.models.Post || mongoose.model<IPost>('Post', postSchema);
+
+export default Post;

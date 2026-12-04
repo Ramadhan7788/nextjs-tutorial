@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import { Suspense } from 'react';
 import Link from 'next/link';
 import styles from './page.module.css';
 import Image from 'next/image';
@@ -24,13 +24,14 @@ const getData = async (): Promise<Post[]> => {
 
 const BlogPosts = async () => {
   const posts = await getData();
+  console.log(posts);
 
   return (
     <div className={styles.mainContainer}>
       {posts.map((post: Post) => (
         <Link
           className={styles.container}
-          href={`blog/${post._id}`}
+          href={`/blog/${post._id}`}
           key={post._id}
         >
           <div className={styles.imgContainer}>

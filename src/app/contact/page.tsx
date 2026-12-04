@@ -3,6 +3,11 @@ import Image from 'next/image';
 import Button from '@/components/Button/Button';
 import styles from './page.module.css';
 
+export const metadata = {
+  title: 'Contact',
+  description: 'Contact page',
+};
+
 const Contact = () => {
   return (
     <div className={styles.container}>

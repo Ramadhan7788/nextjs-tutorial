@@ -10,9 +10,6 @@ type CategoryKey = keyof typeof ITEMS;
 const getData = (category: string) => {
   const data = ITEMS[category as CategoryKey];
 
-  console.log('category:', category);
-  console.log('data:', data);
-
   if (!data) {
     notFound();
   }
